@@ -1,9 +1,9 @@
 
 # Deform crowd agent by rig
 
-Deform randomly each agent following a deformed rig
+Deform randomly each agent following a deformed rig.
 
-the @scaleinheritance attribute changes how the scale on the point works. Here is the page from the docs that gives more explanations:
+The @scaleinheritance attribute changes how the scale on the point works. Here is the page from the docs that gives more explanations:
 https://www.sidefx.com/docs/houdini/nodes/sop/kinefx--computetransform.html
 ```
 //set @scaleinheritance
