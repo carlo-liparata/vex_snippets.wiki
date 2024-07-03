@@ -62,3 +62,21 @@ setagentlocaltransforms(0, @primnum, animBlend);
 ```
 The setup looks like this, the computetransform nodes are there just to create the @localtransform attribute.
 ![immagine](https://github.com/carlo-liparata/vex_snippets/assets/122491556/c3a4c67c-a2aa-473a-a5e6-ff9bfe75e4fe)
+
+# Bend a line with a parabola shape
+This is the formula I used:
+$f(x)=b1(x−a2)(x−a3)(a1−a2)(a1−a3)+b2(x−a1)(x−a3)(a2−a1)(a2−a3)+b3(x−a1)(x−a2)(a3−a1)(a3−a2)$
+
+The first input curve is the the one that is going to be bent. The second one is the one that is used as the lower bound.
+```
+vector a = point(0,"P",0);
+vector b = point(0,"P",(@numpt/2)-1);
+vector2 c = set(vector(detail(1,"Pavg"))[0], vector(detail(1,"Pmax"))[1]);
+c += chu("c"); //this offset the lower bound of the curve
+
+float p1 = a[1] * ( ((@P.x-b[0])*(@P.x-c[0])) / ((a[0]-b[0])*(a[0]-c[0])) );
+float p2 = b[1] * ( ((@P.x-a[0])*(@P.x-c[0])) / ((b[0]-a[0])*(b[0]-c[0])) );
+float p3 = c[1] * ( ((@P.x-a[0])*(@P.x-b[0])) / ((c[0]-a[0])*(c[0]-b[0])) );
+
+@P.y = p1+p2+p3;
+```
