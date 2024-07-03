@@ -82,5 +82,3 @@ float p3 = c[1] * ( ((@P.x-a[0])*(@P.x-b[0])) / ((c[0]-a[0])*(c[0]-b[0])) );
 @P.y = p1+p2+p3;
 ```
 ![immagine](https://github.com/carlo-liparata/vex_snippets/assets/122491556/f2344e21-ec1b-41ec-9672-2222361d3c30)
-
-
