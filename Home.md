@@ -64,6 +64,7 @@ The setup looks like this, the computetransform nodes are there just to create t
 ![immagine](https://github.com/carlo-liparata/vex_snippets/assets/122491556/c3a4c67c-a2aa-473a-a5e6-ff9bfe75e4fe)
 
 # Bend a line with a parabola shape
+It is assumed that the two lines are parallel to the Y axis.
 This is the formula I used:
 $f(x)=b1(x−a2)(x−a3)(a1−a2)(a1−a3)+b2(x−a1)(x−a3)(a2−a1)(a2−a3)+b3(x−a1)(x−a2)(a3−a1)(a3−a2)$
 
@@ -80,3 +81,5 @@ float p3 = c[1] * ( ((@P.x-a[0])*(@P.x-b[0])) / ((c[0]-a[0])*(c[0]-b[0])) );
 
 @P.y = p1+p2+p3;
 ```
+![immagine](https://github.com/carlo-liparata/vex_snippets/assets/122491556/7cc1e226-7909-4e49-bdba-e47fcf488fdb)
+
