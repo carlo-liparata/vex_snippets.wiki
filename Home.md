@@ -1,13 +1,36 @@
 
-# Deform crowd agent randomly by rig
+# Deform crowd agent by rig
 
-`//input0 is crowd
+## Deform randomly each agent following a deformed rig
+
+the @scaleinheritance attribute changes how the scale on the point works. Here is the page from the docs that gives more explanations:
+https://www.sidefx.com/docs/houdini/nodes/sop/kinefx--computetransform.html
+```
+//set @scaleinheritance
+@scaleinheritance = chi("scale");
+```
+Move the @localtransform attribute data from points to an array detail attribute.
+Put the following code in a detail wrangle on both the rig and the deformed rig stream:
+```
+int maxpt = @numpt;
+matrix localtransforms[];
+
+for (int i=0; i<maxpt; i++) {
+    matrix transform = point(0,"localtransform", i);
+    append(localtransforms, transform);
+}
+
+4[]@localtransformArray = localtransforms;
+```
+This block of code does the actual deformations. In the first input connect the crowd agents, the second input is the agent's rig, the third input is the deformed rig.
+```
+//input0 is crowd
 //input1 is baseRig+computetransform
 //input2 is deformedRig+computetransform
 //watch out for @scaleinheritance on deformed rig
 
 float randomAttr = fit01(rand(@ptnum),ch("min_deform"),ch("max_deform"));
-//float randomAttr = ch("test_blend");
+//float randomAttr = ch("test_blend"); //use this to test or debug
 
 matrix anim[] = agentlocaltransforms(0, @primnum);
 
@@ -36,4 +59,5 @@ for (int i=0; i<animLen; i++){
 
 
 setagentlocaltransforms(0, @primnum, animBlend);
-`
+```
+![immagine](https://github.com/carlo-liparata/vex_snippets/assets/122491556/c3a4c67c-a2aa-473a-a5e6-ff9bfe75e4fe)
