@@ -60,4 +60,5 @@ for (int i=0; i<animLen; i++){
 
 setagentlocaltransforms(0, @primnum, animBlend);
 ```
+The setup looks like this, the computetransform nodes are there just to create the @localtransform attribute.
 ![immagine](https://github.com/carlo-liparata/vex_snippets/assets/122491556/c3a4c67c-a2aa-473a-a5e6-ff9bfe75e4fe)
