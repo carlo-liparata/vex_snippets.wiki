@@ -1,6 +1,8 @@
 
 # Deform crowd agent by rig
 
+https://github.com/user-attachments/assets/99c30e77-e360-49c6-97c7-fb14e0ae438a
+
 Deform randomly each agent following a deformed rig.
 
 The @scaleinheritance attribute changes how the scale on the point works. Here is the page from the docs that gives more explanations:
